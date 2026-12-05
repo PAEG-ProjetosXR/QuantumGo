@@ -44,6 +44,15 @@ public class PhysicistTimelineEraPesquisa : ScriptableObject
             objeto.unlocked = true;
         }
     }
+
+    public static void DesbloquearObjetoPesquisa(PhysicistTimelineEraPesquisa pesquisa, ObjectData objetoMinigame)
+    {
+        foreach (var objeto in pesquisa.objetosPesquisa.correctObjects)
+        {
+            if (objeto.id == objetoMinigame.id)
+            { objeto.unlocked = true; }
+        }
+    }
 }
 
 

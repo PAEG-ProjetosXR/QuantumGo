@@ -1,12 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using System;
 using TMPro;
-
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
-using Unity.VisualScripting;
 
 public class ImageTracker : MonoBehaviour
 {
@@ -479,10 +479,30 @@ public class ImageTracker : MonoBehaviour
             }
 
             // para cada objeto spawnado, adicionada o deslocamento da camera
+            // para cada objeto spawnado, adicionada o deslocamento da camera
             obj.transform.position += cameraDelta;
         }
 
         patternCameraLastPosition = arCamera.transform.position;
+    }
+
+    public void DestroySpawnedPatternObjects()
+    {
+        if (spawnedPatternObjects.Count == 0)
+            return;
+
+        for (int i = spawnedPatternObjects.Count - 1; i >= 0; i--)
+        {
+            GameObject obj = spawnedPatternObjects[i];
+
+            if (obj == null)
+            {
+                continue;
+            }
+
+            Destroy(obj);
+        }
+        spawnedPatternObjects.Clear();
     }
 
 
@@ -543,7 +563,6 @@ public class ImageTracker : MonoBehaviour
         {
           camSonObject.BondToCam(obj_escolhido);  
         }
-        uiHandler.enableCapture();
     }
 
     private void AoSelecionarObjeto(GameObject objTouched)
@@ -554,6 +573,7 @@ public class ImageTracker : MonoBehaviour
 
         ObjectTrigger trig = objTouched.GetComponent<ObjectTrigger>();
 
+        spawnManager.AdicionarObjetoMinigame(trig.data);
         uiHandler.generateObjectUi(trig.data);
     }
     private IEnumerator DelayedRescan()

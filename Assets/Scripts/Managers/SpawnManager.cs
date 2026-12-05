@@ -2,17 +2,25 @@ using System;
 using Unity.VisualScripting;
 using System.Collections.Generic;
 using UnityEngine;
+using NUnit.Framework;
+using System.Linq;
 
 public class SpawnManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private SpawnPattern currentSpawnPattern; // isso atualmente vem do Image tracker quando os objetos spawnam
     private List<string> currentLogicList = new List<string>(); // lista atual, deve ser apagada com morte de físico e seu tamanho é =
+    private ObjectData objetoMinigame;
     private PhysicistTrigger triggerFisicoAtual;
     [SerializeField]
     private EncounterManager encounterManager;
     [SerializeField]
     private ObjpediaManager objpediaManager;
+    [SerializeField]
+    private ImageTracker imageTracker;
+    [SerializeField]
+    private UIHandler UIHandler;
+
 
     private const string BLANK_TEXT = "_____";
 
@@ -42,6 +50,7 @@ public class SpawnManager : MonoBehaviour
     {
         currentSpawnPattern = listaAtualizada;
         AdicionarObjetosObjespedia(currentSpawnPattern);
+        initializeCurrentLogicList();
         printarStringListaLogicaAtual();
     }
 
@@ -54,28 +63,22 @@ public class SpawnManager : MonoBehaviour
     public void GanhouMinigameAtual()
     {
         encounterManager.RegisterPhysicistEncounter(triggerFisicoAtual.data, 1);
-        if (!currentSpawnPattern)
+        Assert.IsNotNull(currentSpawnPattern, "Não há Spawn Pattern para desbloquear a pesquisa, isso COM CERTEZA É UM BUG!");
+        Assert.IsNotNull(objetoMinigame, "Não havia objeto associado ao minigame!");
+        PhysicistTimelineEraPesquisa.DesbloquearObjetoPesquisa(currentSpawnPattern.targetResearch, objetoMinigame);
+        insertInCurrentLogicList(objetoMinigame.name);
+        if(currentLogicList.Count > 0 && currentLogicList[^1] != BLANK_TEXT) // currentLogicList[^1] = ultimo elemento
         {
-            Debug.LogError("Não há Spawn Pattern para desbloquear a pesquisa, isso COM CERTEZA É UM BUG!");
-            return;
+            UIHandler.enableCapture();
         }
-        PhysicistTimelineEraPesquisa.DesbloquearPesquisa(currentSpawnPattern.targetResearch);
-        PhysicistTimelineEraPesquisa.DesbloquearObjetosPesquisa(currentSpawnPattern.targetResearch);
-
     }
 
     public void printarStringListaLogicaAtual()
     {
-        string nomeFisico = "NULL";
-        if (triggerFisicoAtual)
-        {
-            nomeFisico = triggerFisicoAtual.data.name;
-        }
         string texto = "";
         for (int i = 0; i < currentSpawnPattern.logicList.Count; i++)
         {
-            string textoFormatado = currentSpawnPattern.logicList[i].Replace("{nome}", nomeFisico);
-            texto += textoFormatado + " _______ ";
+            texto += "[" + currentSpawnPattern.logicList[i] + "]";
         }
         Debug.Log(texto);
     }
@@ -96,15 +99,14 @@ public class SpawnManager : MonoBehaviour
         return this.currentLogicList;
     }
 
-    public void initializeCurrentLogicList()
+    private void initializeCurrentLogicList()
     {
-        
         this.currentLogicList.Clear(); // limpa a lista para iniciar novo
-        foreach(string entrada in currentSpawnPattern.logicList)
+        UIHandler.disableCapture();
+        foreach (string entrada in currentSpawnPattern.logicList)
         {
-          this.currentLogicList.Add(BLANK_TEXT); // um espaço em branco
+            this.currentLogicList.Add(BLANK_TEXT); // um espaço em branco
         }
-        
         return;
     }
 
@@ -121,5 +123,35 @@ public class SpawnManager : MonoBehaviour
         Debug.LogWarning("Não há mais espaços disponíveis na currentLogicList!");
     }
 
-    
+    public void AdicionarObjetoMinigame(ObjectData objeto)
+    {
+        objetoMinigame = objeto;
+    }
+
+    public void CapturarFisico(PhysicistTrigger trigger)
+    {
+        if (trigger != triggerFisicoAtual) { return; }
+        int i = 0;
+        bool correct = true;
+        foreach(var entrada in currentLogicList)
+        {
+            if (entrada != currentSpawnPattern.targetResearch.objetosPesquisa.correctObjects[i++].name)
+            {
+                correct = false;
+            }
+        }
+
+        if (!correct)
+        {
+            initializeCurrentLogicList();
+            return;
+        }
+
+        PhysicistTimelineEraPesquisa.DesbloquearPesquisa(currentSpawnPattern.targetResearch);
+        currentLogicList.Clear();
+        imageTracker.DestroySpawnedPatternObjects();
+        currentSpawnPattern = null;
+        Destroy(trigger.gameObject);
+    }
+
 }
