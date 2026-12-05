@@ -54,7 +54,9 @@ namespace PokemonGO.Code
 
         private bool _isThrown = false;
         private bool targetDied;
-        
+
+        private SpawnManager spawnManager;
+
         // ==========================================================
         //  MÉTODO ADICIONADO PARA CORRIGIR O ERRO DE REFERÊNCIA
         // ==========================================================
@@ -68,6 +70,7 @@ namespace PokemonGO.Code
             }
 
             encounterManager = FindAnyObjectByType<EncounterManager>();
+            spawnManager = FindAnyObjectByType<SpawnManager>();
         }
         // ==========================================================
 
@@ -97,6 +100,7 @@ namespace PokemonGO.Code
         }
 
         bool hasCollided = false; // Variável para garantir que a colisão seja processada apenas uma vez
+
         private void OnCollisionEnter(Collision other)
         {
             
@@ -110,23 +114,23 @@ namespace PokemonGO.Code
                 
                 bool isCorrect = false;
 
-                if (physicistTrigger != null)
-                {
-                    SpawnPattern pattern = physicistTrigger.GetChosenPattern();
-                    //um chosen pattern foi adicionado ao trigger, permite remover "answer" de SpawnPattern que é redundante
-                    // além de impedir ativar uma pesquisa errada pois tem os mesmos objetos da captura errada
-                    List<ObjectData> currentLogicList = null; //placeholder para 'SpawnManager.currentLogicList'
-                
-                     // achar o spawn_pattern alvo dentre aquelas do físico (talvez já salvar no trigger?)
-                    if(pattern.targetResearch.objetosPesquisa.correctObjects.SequenceEqual(currentLogicList)){
-                        pattern.targetResearch.unlocked = true;
-                        isCorrect = true;
-                            
-                    }
-                    
-                        
-                }
-                
+                //if (physicistTrigger != null)
+                //{
+                //    //SpawnPattern pattern = physicistTrigger.GetChosenPattern();
+                //    //um chosen pattern foi adicionado ao trigger, permite remover "answer" de SpawnPattern que é redundante
+                //    // além de impedir ativar uma pesquisa errada pois tem os mesmos objetos da captura errada
+                //    //List<ObjectData> currentLogicList = null; //placeholder para 'SpawnManager.currentLogicList'
+
+                //     // achar o spawn_pattern alvo dentre aquelas do físico (talvez já salvar no trigger?)
+                //    //if(pattern.targetResearch.objetosPesquisa.correctObjects.SequenceEqual(currentLogicList)){
+                //    //    pattern.targetResearch.unlocked = true;
+                //    //    isCorrect = true;
+
+                //    //}
+
+
+                //}
+
                 /*
                 //REMOVE DAQUI...
                 if (physicistTrigger != null)
@@ -158,12 +162,13 @@ namespace PokemonGO.Code
                 // ATÉ AQUI!
 
                 // Destrói o Physicist se ele morreu
-                if (isCorrect)
-                {
-                    physicistTrigger.TriggerEncounter(atomballInfo.captureTimes); // ativa função de captura
-                    Destroy(other.gameObject);
-                }
-                
+                //if (isCorrect)
+                //{
+                // physicistTrigger.TriggerEncounter(atomballInfo.captureTimes); // ativa função de captura
+                //}
+
+                spawnManager.CapturarFisico(physicistTrigger);
+
                 // Destrói a Atomball depois de 2 segundos
                 Destroy(gameObject, 2f);
 

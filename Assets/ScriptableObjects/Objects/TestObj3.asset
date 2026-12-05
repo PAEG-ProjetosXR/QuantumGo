@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae3429be71a5aa42978f3cc5e2bd7b5, type: 3}
   m_Name: TestObj3
   m_EditorClassIdentifier: 
+  unlocked: 0
   id: 2
   name: Objeto Paralelepipedo
   description: "Esse Objeto vem ap\xF3s qualquer com \"Quinas\""
-  icon: {fileID: 21300000, guid: 1d449ca8c06bb0549b944c20e8b4ef3c, type: 3}
+  icon: {fileID: 21300000, guid: 384c70ac90fd91b4f9a429d72e3bd61b, type: 3}
   modelPrefab: {fileID: 6920549342591059907, guid: 5d56d5547ef2e0f46b1471007dd21cc9, type: 3}
   presentationAudio: {fileID: 0}
   waitRecaptureSecs: 0

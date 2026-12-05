@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae3429be71a5aa42978f3cc5e2bd7b5, type: 3}
   m_Name: TestObj4
   m_EditorClassIdentifier: 
+  unlocked: 0
   id: 3
   name: Objeto Capsula
   description: "Esse objeto n\xE3o est\xE1 na lista"
-  icon: {fileID: 21300000, guid: 384c70ac90fd91b4f9a429d72e3bd61b, type: 3}
+  icon: {fileID: 21300000, guid: 1d449ca8c06bb0549b944c20e8b4ef3c, type: 3}
   modelPrefab: {fileID: 311466202829619694, guid: a1304f4960217b24b9726333d3265a86, type: 3}
   presentationAudio: {fileID: 0}
   waitRecaptureSecs: 0

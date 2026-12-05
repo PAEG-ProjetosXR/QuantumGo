@@ -34,17 +34,18 @@ public class PhysicistTrigger : MonoBehaviour
 
     private void CalculateHp() // Definir HP maximo do fisico quando ele for encontrado
     {
-        if (encounterManager != null)
-        {
-            hpMax = hpBase + data.foundTimes * hpScale;
-            hpCurrent = (int) hpMax;
-            Debug.Log("Resultado: o HP max dele será " + hpCurrent + " ! (antes tava como " + hpMax + ")");
-        }
-        else
-        {
-            hpCurrent = 1;
-            Debug.LogWarning("Como encounterManager = NULL, botamos vida do Físico como " + hpCurrent + " !");
-        }
+        hpCurrent = 1;
+        //if (encounterManager != null)
+        //{
+        //    hpMax = hpBase + data.foundTimes * hpScale;
+        //    hpCurrent = (int) hpMax;
+        //    Debug.Log("Resultado: o HP max dele será " + hpCurrent + " ! (antes tava como " + hpMax + ")");
+        //}
+        //else
+        //{
+        //    hpCurrent = 1;
+        //    Debug.LogWarning("Como encounterManager = NULL, botamos vida do Físico como " + hpCurrent + " !");
+        //}
             
     }
 

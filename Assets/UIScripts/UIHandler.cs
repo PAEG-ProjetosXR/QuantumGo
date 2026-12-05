@@ -192,7 +192,6 @@ public class UIHandler : MonoBehaviour
             Debug.LogError("Object Trigger nao existe");
             spawnButtonImage.color = Color.red;
         }
-
     }
 
     public void closeObjectUi()
@@ -252,8 +251,7 @@ public class UIHandler : MonoBehaviour
             logicListText.text = "";
             if(currentPattern != null)
             {
-                spawnManager.initializeCurrentLogicList(); // numero de entradas na lista = esperado pelo spawn pattern
-                for (int i = 0; i < currentLogicList.Count; i++)
+                for (int i = 0; i < currentLogicList.Count; i++) // numero de entradas na lista = esperado pelo spawn pattern
                 {
                     logicListText.text = logicListText.text + currentPattern.logicList[i] + " ";
                     logicListText.text = logicListText.text + currentLogicList[i] + ". ";
@@ -261,7 +259,7 @@ public class UIHandler : MonoBehaviour
                 }
             } else
             {
-                logicListText.text = "Inicie uma captura de físico para ve a lista lógica!";
+                logicListText.text = "Inicie uma captura de físico para ver a lista lógica!";
             }
             
         }
