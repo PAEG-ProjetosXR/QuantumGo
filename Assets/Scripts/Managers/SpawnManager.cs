@@ -2,7 +2,6 @@ using System;
 using Unity.VisualScripting;
 using System.Collections.Generic;
 using UnityEngine;
-using NUnit.Framework;
 using System.Linq;
 
 public class SpawnManager : MonoBehaviour
@@ -32,14 +31,14 @@ public class SpawnManager : MonoBehaviour
             Debug.LogError("Não há pesquisa definida no SpawnPattern!");
             return;
         }
-        var novosObjetos = lista.targetResearch.objetosPesquisa.correctObjects;
+        var novosObjetos = lista.objectsToSpawn; // agora pegar cada objeto de objects to spawn
 
         foreach (var obj in novosObjetos)
         {
             // Só adiciona se o objeto ainda não estiver na lista
-            if (!encounterManager.objectDatabase.allObjects.Contains(obj))
+            if (!encounterManager.objectDatabase.allObjects.Contains(obj.objectData))
             {
-                encounterManager.objectDatabase.allObjects.Add(obj);
+                encounterManager.objectDatabase.allObjects.Add(obj.objectData);
             }
         }
 
@@ -62,12 +61,37 @@ public class SpawnManager : MonoBehaviour
     // Desbloqueia pesquisa e objetos capturados conforme spawn pattern atual
     public void GanhouMinigameAtual()
     {
+        // Verifica se existe um físico associado ao encontro
+        if (triggerFisicoAtual == null || triggerFisicoAtual.data == null)
+        {
+            Debug.LogError("Não há físico associado ao encontro atual!");
+            return;
+        }
+
         encounterManager.RegisterPhysicistEncounter(triggerFisicoAtual.data, 1);
-        Assert.IsNotNull(currentSpawnPattern, "Não há Spawn Pattern para desbloquear a pesquisa, isso COM CERTEZA É UM BUG!");
-        Assert.IsNotNull(objetoMinigame, "Não havia objeto associado ao minigame!");
-        PhysicistTimelineEraPesquisa.DesbloquearObjetoPesquisa(currentSpawnPattern.targetResearch, objetoMinigame);
+
+        // Verifica se existe um SpawnPattern
+        if (currentSpawnPattern == null)
+        {
+            Debug.LogError("Não há Spawn Pattern para desbloquear a pesquisa, isso COM CERTEZA É UM BUG!");
+            return;
+        }
+
+        // Verifica se existe um objeto associado ao minigame
+        if (objetoMinigame == null)
+        {
+            Debug.LogError("Não havia objeto associado ao minigame!");
+            return;
+        }
+
+        PhysicistTimelineEraPesquisa.DesbloquearObjetoPesquisa(
+            currentSpawnPattern.targetResearch,
+            objetoMinigame
+        );
+
         insertInCurrentLogicList(objetoMinigame.name);
-        if(currentLogicList.Count > 0 && currentLogicList[^1] != BLANK_TEXT) // currentLogicList[^1] = ultimo elemento
+
+        if (currentLogicList.Count > 0 && currentLogicList[^1] != BLANK_TEXT)
         {
             UIHandler.enableCapture();
         }
