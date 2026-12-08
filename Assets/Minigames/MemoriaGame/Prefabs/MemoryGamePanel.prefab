@@ -349,6 +349,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd5cfdb4009704046aed1b4a69582280, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  titleText: {fileID: 2015663438997670670}
+  attemptsText: {fileID: 3410876662820982750}
   cardButtonPrefab: {fileID: 4446180799614440990, guid: 4ef54abb6fabd064da4e49c57c27f68d, type: 3}
   cardsGridParent: {fileID: 1273355208037372804}
   resultPanel: {fileID: 3955223889329251532}

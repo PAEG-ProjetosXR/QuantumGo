@@ -7,7 +7,11 @@ using TMPro;
 //Vai ser anexado no Prefab da UI do Jogo da Mem�ria
 public class MemoriaGameUI : MinigameBase
 {
-    [Header("Configura��o Visual")]
+    [Header("Configuracao de Textos")]
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text attemptsText;
+
+    [Header("Configuracao Visual")]
     [SerializeField] private GameObject cardButtonPrefab; // Prefab do bot�o da carta
     [SerializeField] private Transform cardsGridParent;   // O painel na UI com GridLayoutGroup
 
@@ -40,6 +44,8 @@ public class MemoriaGameUI : MinigameBase
 
         pairsFound = 0;
         attempts = memoriaConfig.maxAttempts;
+
+        SetupUIText();
 
         GenerateCards(rng, memoriaConfig.totalPairs);
 
@@ -150,6 +156,7 @@ public class MemoriaGameUI : MinigameBase
         isChecking = true;
 
         attempts--;
+        UpdateUIText(attempts);
 
         if (firstSelectedCard.GetCardID() == secondSelectedCard.GetCardID())
         {
@@ -229,5 +236,16 @@ public class MemoriaGameUI : MinigameBase
         public int id;
         public Sprite sprite;
         public CardPairData(int id, Sprite sprite) { this.id = id; this.sprite = sprite; }
+    }
+
+    private void SetupUIText()
+    {
+        titleText.text = memoriaConfig.minigameName;
+        UpdateUIText(memoriaConfig.maxAttempts);
+    }
+
+    private void UpdateUIText(int remainingAttempts)
+    {
+        attemptsText.text = "Tentativas: " + remainingAttempts;
     }
 }
